@@ -1,0 +1,75 @@
+﻿LABORATORIO 4.1. DIAGNOSTICO INICIAL DE BASES DE DATOS
+
+1. OBJETIVO
+Realizar un diagnóstico inicial del rendimiento de PostgreSQL y MongoDB
+mediante consultas de prueba, planes de ejecución y revisión de métricas.
+
+2. RESULTADOS DE POSTGRESQL
+
+Motor: PostgreSQL 16.15
+Base de datos: bdventas
+Tabla: ventas
+Registros: 50,000
+
+Consulta evaluada:
+SELECT * FROM ventas WHERE idcliente = 101;
+
+Resultados:
+- Plan de ejecución: Seq Scan
+- Filas devueltas: 21
+- Filas descartadas: 49,979
+- Buffers utilizados: 422
+- Tiempo de planificación: 0.443 ms
+- Tiempo de ejecución: 7.126 ms
+- Tamaño de la base de datos: 12 MB
+- Escaneos secuenciales registrados: 5
+- Escaneos mediante índices: 0
+
+3. RESULTADOS DE MONGODB
+
+Motor: MongoDB 7.0.48
+Base de datos: BDventas
+Colección: Ventas
+Documentos: 50,000
+
+Consulta evaluada:
+db.Ventas.find({ idcliente: 101 }).explain("executionStats");
+
+Resultados:
+- Plan de ejecución: COLLSCAN
+- Documentos devueltos: 20
+- Documentos examinados: 50,000
+- Índices examinados: 0
+- Tiempo de ejecución: 21 ms
+- Tamaño lógico: 5,394,994 bytes
+- Espacio almacenado: 1,826,816 bytes
+- Tamaño de índices: 536,576 bytes
+- Índices existentes: 1 (_id_)
+
+4. HIPOTESIS DE CUELLOS DE BOTELLA
+
+Hipótesis 1:
+Las consultas que filtran por idcliente realizan recorridos completos
+de las tablas o colecciones, debido a la ausencia de índices específicos
+para ese campo. Esto puede incrementar el trabajo de lectura conforme
+aumenta el volumen de información.
+
+Hipótesis 2:
+La falta de índices adecuados para los campos utilizados frecuentemente
+en filtros puede afectar el rendimiento de las consultas y aumentar
+el consumo de recursos durante las operaciones de búsqueda.
+
+5. CONCLUSION
+
+El diagnóstico inicial permitió identificar el comportamiento de
+PostgreSQL y MongoDB al consultar conjuntos de 50,000 registros
+y documentos.
+
+En PostgreSQL se identificó un recorrido secuencial mediante Seq Scan,
+mientras que MongoDB utilizó COLLSCAN. Ambos motores examinaron
+la totalidad de sus registros o documentos para localizar los datos
+correspondientes al cliente consultado.
+
+Estos resultados establecen una línea base de rendimiento y permiten
+identificar la necesidad de implementar índices y evaluar posteriormente
+su impacto en la optimización de consultas.

@@ -1,0 +1,49 @@
+﻿LABORATORIO 4.3 - INDICES Y ESTRUCTURAS DE ACCESO
+MOTOR: MongoDB
+
+1. INDICES CREADOS
+- Indice automatico: _id_
+- Indice simple: idcliente_1
+- Indice compuesto: estado_1_fecha_venta_-1
+
+2. RESULTADOS DE BUSQUEDA CON INDICES
+- Busqueda por cliente:
+  Indice utilizado: idcliente_1
+  Documentos devueltos: 20
+  Documentos examinados: 20
+  Tiempo de ejecucion: 12 ms
+
+- Busqueda por estado y fecha:
+  Indice utilizado: estado_1_fecha_venta_-1
+  Documentos devueltos: 1552
+  Documentos examinados: 1552
+  Tiempo de ejecucion: 24 ms
+
+3. PRUEBA DE INSERCIONES
+Se insertaron 1000 documentos en cada prueba.
+
+- Coleccion principal con indices secundarios:
+  Tiempo registrado: 57 ms
+
+- Coleccion temporal sin indices secundarios:
+  Tiempo registrado: 81 ms
+
+4. OBSERVACIONES
+La coleccion principal Ventas contiene 51000 documentos despues
+de insertar los 1000 documentos de prueba.
+
+La coleccion temporal Ventas_prueba_sin_indices contiene
+los 1000 documentos de la segunda prueba.
+
+La comparacion de inserciones es orientativa, ya que se utilizaron
+colecciones diferentes y las mediciones se realizaron en momentos
+distintos. Ambas colecciones conservan el indice automatico _id_.
+
+Los indices secundarios permiten mejorar las consultas de lectura,
+pero pueden agregar trabajo durante las operaciones de escritura.
+
+5. CONCLUSION
+Se comprobó el funcionamiento de indices simples y compuestos
+en MongoDB mediante explain("executionStats"). Las consultas
+utilizaron IXSCAN en lugar de COLLSCAN, reduciendo la cantidad
+de documentos examinados en las busquedas evaluadas.

@@ -1,0 +1,28 @@
+﻿# Archivos de configuración y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Bases de datos y respaldos
+*.sqlite
+*.db
+*.dump
+*.backup
+*.bson
+*.archive
+
+# Dependencias y archivos temporales
+node_modules/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+
+# Archivos de compilación
+bin/
+obj/
+dist/
+build/

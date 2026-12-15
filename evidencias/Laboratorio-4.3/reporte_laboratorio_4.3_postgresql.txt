@@ -1,0 +1,33 @@
+﻿
+LABORATORIO 4.3 - INDICES Y ESTRUCTURAS DE ACCESO
+MOTOR: PostgreSQL
+
+1. INDICES CREADOS
+- Indice simple: idx_ventas_cliente sobre idcliente.
+- Indice compuesto: idx_ventas_estado_fecha sobre estado y fecha_venta.
+
+2. PRUEBA DE INSERCIONES
+Se realizaron pruebas con 1000 registros mediante INSERT INTO y generate_series.
+
+- Con indices secundarios:
+  Tiempo del INSERT: 16.126 ms.
+
+- Sin indices secundarios:
+  Tiempo del INSERT: 14.659 ms.
+
+3. PROTECCION DE LOS DATOS
+Las pruebas se realizaron dentro de transacciones.
+Se utilizo ROLLBACK para deshacer las inserciones y restaurar
+los indices eliminados durante la segunda prueba.
+
+4. ANALISIS
+La insercion sin indices secundarios fue 1.467 ms mas rapida
+en esta ejecucion. Esto muestra el trabajo adicional que puede
+representar mantener indices durante las operaciones de escritura.
+
+5. CONCLUSION
+Los indices mejoran el acceso a los datos en consultas de lectura,
+pero pueden incrementar el costo de las operaciones de escritura.
+Por ello, se recomienda crear solamente los indices necesarios
+de acuerdo con las consultas frecuentes del sistema.
+

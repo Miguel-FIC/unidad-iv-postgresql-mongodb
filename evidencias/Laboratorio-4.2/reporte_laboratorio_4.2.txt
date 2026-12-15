@@ -1,0 +1,75 @@
+﻿LABORATORIO 4.2. OPTIMIZACION DE CONSULTAS
+
+1. OBJETIVO
+Evaluar el rendimiento de consultas en PostgreSQL y MongoDB mediante
+la reescritura de consultas y el análisis de sus planes de ejecución.
+
+2. RESULTADOS DE POSTGRESQL
+
+Registros: 50,000
+Consulta original:
+- Plan: Seq Scan
+- Filas devueltas: 2,262
+- Filas descartadas: 47,738
+- Tiempo: 5.725 ms
+
+Consulta reescrita:
+- Plan: Seq Scan
+- Filas devueltas: 2,262
+- Filas descartadas: 47,738
+- Tiempo después de ANALYZE: 5.910 ms
+- Buffers utilizados: 422
+
+3. RESULTADOS DE MONGODB
+
+Documentos: 50,000
+
+Consulta original:
+- Plan: COLLSCAN
+- Documentos devueltos: 2,215
+- Documentos examinados: 50,000
+- Tiempo: 154 ms
+
+Consulta reescrita:
+- Plan: PROJECTION_SIMPLE + COLLSCAN
+- Documentos devueltos: 2,215
+- Documentos examinados: 50,000
+- Tiempo: 219 ms
+
+Estadisticas de la coleccion:
+- Tamaño lógico: 5,394,994 bytes
+- Almacenamiento: 1,826,816 bytes
+- Tamaño de índices: 536,576 bytes
+- Número de índices: 1
+
+4. COMPARACION
+
+PostgreSQL utilizó Seq Scan y MongoDB utilizó COLLSCAN.
+Ambos motores examinaron sus 50,000 registros o documentos.
+Las consultas reescritas conservaron los resultados originales,
+pero no redujeron el tiempo de ejecución en las mediciones realizadas.
+
+Los resultados de filas son diferentes porque los datos de ambos
+motores fueron generados independientemente.
+
+5. CONCLUSION
+
+Durante el Laboratorio 4.2 se realizaron pruebas de optimización
+de consultas en PostgreSQL y MongoDB utilizando conjuntos de datos
+de 50,000 registros y documentos, respectivamente.
+
+Se ejecutaron consultas iniciales por rango de fechas y posteriormente
+se reescribieron utilizando límites de fecha y proyección de campos.
+
+En PostgreSQL se identificó un plan Seq Scan, mientras que MongoDB
+utilizó COLLSCAN, debido a que ninguno de los motores contaba con un
+índice específico para el campo de fecha.
+
+Las consultas reescritas conservaron la cantidad de resultados de sus
+respectivas consultas originales, aunque no presentaron una reducción
+del tiempo de ejecución en las mediciones realizadas.
+
+Finalmente, se actualizaron las estadísticas de PostgreSQL mediante
+ANALYZE y se consultaron las estadísticas de almacenamiento de MongoDB.
+Los resultados permiten establecer una línea base para evaluar el impacto
+de los índices en el siguiente laboratorio.
