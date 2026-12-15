@@ -1,0 +1,49 @@
+﻿LABORATORIO 4.7. RESPALDO Y RESTAURACION DE BASES DE DATOS
+
+1. OBJETIVO
+Implementar respaldos de PostgreSQL y MongoDB y comprobar su restauracion en bases de prueba.
+
+2. RESPALDO DE POSTGRESQL
+Base de datos: bdventas
+Herramienta: pg_dump
+Formato: Custom
+Archivo: bdventas_backup.dump
+Ubicacion: C:\mongo\UnidadIV\backups\
+Tamano: 651199 bytes
+Duracion: 4.42 segundos
+Codigo de salida: 0 (exitoso).
+
+3. RESPALDO DE MONGODB
+Base de datos: BDventas
+Herramienta: mongodump
+Formato: Archive comprimido con gzip
+Archivo: BDventas_backup.gz
+Ubicacion: C:\mongo\UnidadIV\backups\
+Tamano: 848864 bytes
+Duracion: 0.67 segundos
+Codigo de salida: 0 (exitoso).
+
+4. PRUEBAS DE RESTAURACION
+PostgreSQL:
+Se restauro el respaldo en la base bdventas_restauracion.
+Se verifico la tabla ventas con un resultado de 50000 registros.
+
+MongoDB:
+Se restauro el respaldo en la base BDventas_restauracion.
+Coleccion Ventas: 51000 documentos.
+Coleccion Ventas_prueba_sin_indices: 1000 documentos.
+Total: 52000 documentos restaurados correctamente.
+Documentos fallidos: 0.
+
+5. REGISTRO Y AUTOMATIZACION
+Se creo el script scripts\respaldo_unidad4.ps1 para ejecutar los respaldos de ambas bases de datos.
+El script registra fecha, duracion, codigo de salida, tamano y ubicacion de los archivos.
+La ejecucion manual finalizo con resultado EXITOSO.
+
+6. PROPUESTA DE ALERTAS
+- Falla de respaldo: generar una alerta critica cuando el codigo de salida sea diferente de cero.
+- Espacio disponible: generar una alerta alta cuando el espacio libre del disco sea inferior al 15%.
+- Antiguedad del respaldo: generar una alerta media cuando no exista un respaldo actualizado en las ultimas 24 horas.
+
+7. CONCLUSION
+Se realizaron respaldos de PostgreSQL y MongoDB mediante sus herramientas correspondientes. Ambos archivos se generaron correctamente y se verifico su restauracion en bases de prueba, comprobando la integridad de los registros recuperados. El script desarrollado permite repetir el procedimiento y conservar un registro de cada ejecucion.

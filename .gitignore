@@ -26,3 +26,7 @@ bin/
 obj/
 dist/
 build/
+
+# Respaldos generados de PostgreSQL y MongoDB
+backups/
+*.gz
