@@ -1,0 +1,83 @@
+﻿PROYECTO INTEGRADOR – UNIDAD IV
+DESEMPEÑO, OPTIMIZACIÓN Y MONITOREO DE BASES DE DATOS
+PostgreSQL y MongoDB
+
+1. OBJETIVO
+Administrar y evaluar dos gestores de bases de datos mediante pruebas de rendimiento, optimización, índices, concurrencia, monitoreo, respaldos y restauración.
+
+2. ENTORNO DE TRABAJO
+PostgreSQL: versión 16.15, puerto 5432.
+MongoDB: versión 7.0.48, ejecutado mediante Docker.
+Contenedor: mongodb-unidad4.
+Base PostgreSQL: bdventas.
+Base MongoDB: BDventas.
+Tabla PostgreSQL ventas: 50,000 registros.
+Colección MongoDB Ventas: 51,000 documentos.
+Colección auxiliar Ventas_prueba_sin_indices: 1,000 documentos.
+
+3. DIAGNÓSTICO Y RENDIMIENTO
+Se consultaron estadísticas de actividad, conexiones, transacciones, almacenamiento y ejecución de consultas en ambos motores.
+PostgreSQL registró 3 conexiones, 364 transacciones confirmadas, 7 canceladas y 1 deadlock en sus estadísticas consultadas. El tamaño de bdventas fue de 13 MB.
+MongoDB registró 11 conexiones actuales, 3 activas y 0 rechazadas. La colección Ventas contenía 51,000 documentos, con un tamaño aproximado de 5.5 MB.
+
+4. OPTIMIZACIÓN E ÍNDICES
+En PostgreSQL se crearon los índices:
+- idx_ventas_cliente sobre idcliente.
+- idx_ventas_estado_fecha sobre estado y fecha_venta.
+
+En MongoDB se utilizaron los índices:
+- idcliente_1.
+- estado_1_fecha_venta_-1.
+
+Los planes de ejecución permitieron observar el uso de índices para consultas por cliente y por estado y fecha.
+También se identificó una consulta sobre importe mayor a 10,000 que utilizó COLLSCAN en MongoDB: examinó 51,000 documentos y devolvió 16,802. Esta consulta quedó identificada como oportunidad de optimización.
+
+Los índices mejoran determinadas lecturas, pero agregan almacenamiento y trabajo a las operaciones de inserción, actualización y eliminación. Por ello se recomienda conservar únicamente los índices justificados por las consultas frecuentes.
+
+5. DISEÑO DOCUMENTAL Y AGREGACIONES
+Se implementó una agregación MongoDB que filtra ventas pagadas, agrupa por cliente, calcula el importe total y número de operaciones, ordena los resultados y muestra los diez primeros.
+Se propone un modelo híbrido: mantener los clientes en una colección independiente y guardar en cada venta una copia de los datos relevantes del cliente para conservar el historial de la operación.
+
+6. CONCURRENCIA
+En PostgreSQL se probaron dos sesiones que modificaron una misma fila. Se observó la espera por bloqueo y se consultó pg_stat_activity.
+También se reprodujo un deadlock mediante transacciones que modificaron dos filas en orden inverso. PostgreSQL detectó el conflicto y canceló una transacción.
+En MongoDB se probó una actualización atómica mediante $inc, que modificó correctamente el importe de un documento.
+
+7. MONITOREO Y ALERTAS
+Se recopilaron métricas de conexiones, transacciones, bloqueos, tamaño de bases, documentos, índices y consultas.
+Se propusieron alertas para:
+- Uso elevado de conexiones durante cinco minutos: severidad alta.
+- Tres o más deadlocks en cinco minutos: severidad alta.
+- Consultas con duración superior a 1,000 ms durante un minuto: severidad media.
+También se identificó la necesidad de vigilar almacenamiento, disponibilidad y resultados de respaldos.
+
+8. RESPALDOS Y RESTAURACIÓN
+Se desarrolló el script scripts\respaldo_unidad4.ps1 para ejecutar respaldos de ambos motores y registrar fecha, duración, código de salida, tamaño y ubicación.
+
+PostgreSQL:
+Archivo: backups\bdventas_backup.dump
+Tamaño: 651,199 bytes.
+Código de salida: 0.
+Restauración de prueba: bdventas_restauracion.
+Registros verificados: 50,000.
+
+MongoDB:
+Archivo: backups\BDventas_backup.gz
+Tamaño: 848,864 bytes.
+Código de salida: 0.
+Restauración de prueba: BDventas_restauracion.
+Documentos restaurados: 51,000 en Ventas y 1,000 en Ventas_prueba_sin_indices.
+Total: 52,000 documentos, sin fallos.
+
+9. CONCLUSIONES
+Las prácticas permitieron observar el comportamiento de PostgreSQL y MongoDB ante consultas, índices, concurrencia y operaciones de respaldo.
+Se comprobó que los índices pueden mejorar las búsquedas cuando corresponden a los filtros utilizados, mientras que su cantidad debe controlarse por el costo de mantenimiento.
+Las pruebas de concurrencia mostraron la importancia de administrar correctamente las transacciones y prevenir bloqueos circulares.
+Finalmente, los respaldos y las restauraciones de prueba confirmaron que es posible recuperar los datos en bases independientes.
+
+10. EVIDENCIAS
+Las capturas y reportes de los laboratorios se encuentran organizados en la carpeta evidencias.
+Los scripts se encuentran en la carpeta scripts.
+Los respaldos se conservan localmente en backups y no se incluyen en el repositorio Git.
+
+FIN DEL INFORME
