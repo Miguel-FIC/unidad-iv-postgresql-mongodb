@@ -20,8 +20,8 @@ Conexiones rechazadas: 0
 Documentos: 51000
 Tamano de datos: 5497994 bytes
 Almacenamiento: 3317760 bytes
-Tamano de indices: 1581056 bytes
-Indices existentes: 3
+Tamano de indices inicial: 1581056 bytes; tamano posterior a la optimizacion: 2453504 bytes
+Indices existentes: 4 (incluye importe_1)
 
 3. TABLERO DE INDICADORES
 Se consideran los siguientes indicadores para monitorear ambos motores:
@@ -67,3 +67,22 @@ Accion recomendada: evaluar un indice sobre importe y comparar nuevamente el ren
 
 6. CONCLUSION
 Las metricas permiten conocer el estado de las bases de datos, identificar problemas de rendimiento y proponer acciones preventivas. Las alertas definidas establecen condiciones para detectar conexiones elevadas, deadlocks y consultas lentas.
+
+7. OPTIMIZACION Y RESOLUCION DEL INCIDENTE
+
+Se creó el índice ascendente sobre el campo importe:
+
+db.Ventas.createIndex({ importe: 1 })
+
+Al repetir la consulta con explain("executionStats"), MongoDB utilizó IXSCAN mediante el índice importe_1.
+
+Resultados posteriores:
+- Tipo de exploración: IXSCAN.
+- Documentos examinados: 16802.
+- Documentos encontrados: 16802.
+- Tiempo de ejecución: 94 ms.
+- Reducción de documentos examinados: aproximadamente 67.1%.
+
+El tiempo de ejecución fue prácticamente igual al inicial (95 ms frente a 94 ms), aunque se redujo la cantidad de documentos examinados. El índice incrementó el almacenamiento destinado a índices, por lo que se consideró también su costo de mantenimiento.
+
+Conclusión del incidente: la consulta fue optimizada mediante un índice y se comprobó su utilización con el plan de ejecución.
