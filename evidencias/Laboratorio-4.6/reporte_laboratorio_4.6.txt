@@ -1,0 +1,69 @@
+﻿LABORATORIO 4.6 - MONITOREO, METRICAS Y ALERTAS
+
+1. METRICAS DE POSTGRESQL
+Base de datos: bdventas
+Conexiones activas: 3
+Transacciones confirmadas: 364
+Transacciones canceladas: 7
+Bloques leidos del disco: 15
+Bloques encontrados en cache: 237860
+Deadlocks registrados: 1
+Tamano de la base de datos: 13 MB
+
+2. METRICAS DE MONGODB
+Base de datos: BDventas
+Coleccion: Ventas
+Conexiones actuales: 11
+Conexiones activas: 3
+Conexiones disponibles: 95937
+Conexiones rechazadas: 0
+Documentos: 51000
+Tamano de datos: 5497994 bytes
+Almacenamiento: 3317760 bytes
+Tamano de indices: 1581056 bytes
+Indices existentes: 3
+
+3. TABLERO DE INDICADORES
+Se consideran los siguientes indicadores para monitorear ambos motores:
+- Conexiones activas (conexiones).
+- Transacciones confirmadas (transacciones).
+- Transacciones canceladas (transacciones).
+- Bloques leidos y encontrados en cache (bloques).
+- Deadlocks (eventos).
+- Tamano de base de datos (MB).
+- Documentos almacenados en MongoDB (documentos).
+- Tamano de indices (bytes).
+
+4. ALERTAS PROPUESTAS
+
+Alerta 1: Conexiones elevadas.
+Umbral: mas del 80% de conexiones disponibles ocupadas.
+Duracion: 5 minutos.
+Severidad: Alta.
+Accion: revisar conexiones y finalizar sesiones innecesarias.
+
+Alerta 2: Deadlocks recurrentes.
+Umbral: 3 o mas deadlocks en 5 minutos.
+Duracion: 5 minutos.
+Severidad: Alta.
+Accion: revisar transacciones y orden de actualizacion de registros.
+
+Alerta 3: Consultas lentas.
+Umbral: tiempo de ejecucion superior a 1000 ms.
+Duracion: 1 minuto.
+Severidad: Media.
+Accion: analizar el plan de ejecucion y evaluar la creacion de indices.
+
+5. SIMULACION DE INCIDENTE
+Se ejecuto una consulta en MongoDB para buscar ventas con importe superior a 10000.
+El resultado mostro un escaneo completo de la coleccion (COLLSCAN).
+Documentos examinados: 51000.
+Documentos encontrados: 16802.
+Tiempo de ejecucion: 95 ms.
+Indices utilizados: ninguno.
+
+Diagnostico: la consulta examino todos los documentos debido a que no existe un indice sobre el campo importe.
+Accion recomendada: evaluar un indice sobre importe y comparar nuevamente el rendimiento.
+
+6. CONCLUSION
+Las metricas permiten conocer el estado de las bases de datos, identificar problemas de rendimiento y proponer acciones preventivas. Las alertas definidas establecen condiciones para detectar conexiones elevadas, deadlocks y consultas lentas.
