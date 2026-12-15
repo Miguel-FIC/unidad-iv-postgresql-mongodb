@@ -94,3 +94,22 @@ Los respaldos se conservan localmente en backups y no se incluyen en el reposito
 FIN DEL INFORME
 
 
+
+OPTIMIZACIÓN ADICIONAL DE MONGODB
+
+Después de identificar que la consulta sobre importe mayor a 10,000 realizaba un recorrido completo (COLLSCAN), se creó el índice ascendente importe_1:
+
+db.Ventas.createIndex({ importe: 1 })
+
+Al repetir la consulta con explain("executionStats"), MongoDB utilizó el índice mediante IXSCAN.
+
+Resultados comparativos:
+- Antes: COLLSCAN, 51,000 documentos examinados y 16,802 resultados.
+- Después: IXSCAN, 16,802 documentos examinados y 16,802 resultados.
+- Reducción de documentos examinados: aproximadamente 67.1%.
+- Tiempo registrado antes: 95 ms.
+- Tiempo registrado después: 94 ms.
+
+Aunque se redujo considerablemente la cantidad de documentos examinados, el tiempo de ejecución fue prácticamente igual en esta prueba. El índice también incrementó el espacio ocupado por índices: de 1,581,056 a 2,453,504 bytes.
+
+Conclusión: el índice mejoró el acceso a los registros, pero implica mayor consumo de almacenamiento y mantenimiento durante las operaciones de escritura.
