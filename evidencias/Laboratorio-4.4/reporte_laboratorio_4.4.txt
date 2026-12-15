@@ -1,0 +1,17 @@
+﻿LABORATORIO 4.4 - DISENO DOCUMENTAL Y AGREGACIONES
+
+1. INDICE COMPUESTO
+Se utilizo el indice estado_1_fecha_venta_-1 para filtrar las ventas pagadas y ordenarlas por fecha descendente. El plan de ejecucion confirmo IXSCAN.
+Se encontraron 36,002 documentos, con 36,002 claves examinadas y un tiempo de ejecucion de 259 ms.
+
+2. AGREGACION POR CLIENTE
+Se construyo un pipeline con $match, $group, $sort y $limit para calcular el importe total y numero de operaciones por cliente. Se obtuvieron los diez clientes con mayores ventas pagadas.
+
+3. DISENO REFERENCIADO
+La venta almacena el identificador del cliente y sus datos se consultan en otra coleccion. Reduce duplicacion, pero puede requerir consultas adicionales.
+
+4. DISENO DESNORMALIZADO
+La venta incorpora una copia de los datos principales del cliente. Facilita las lecturas, pero aumenta el almacenamiento y requiere controlar la actualizacion de los datos duplicados.
+
+5. DECISION
+Se propone un modelo hibrido: mantener los clientes en una coleccion independiente y conservar dentro de cada venta una copia de los datos necesarios para el historial de la operacion.

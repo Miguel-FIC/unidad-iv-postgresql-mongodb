@@ -1,0 +1,13 @@
+﻿LABORATORIO 4.5 - TRANSACCIONES Y CONCURRENCIA
+
+1. CONCURRENCIA EN POSTGRESQL
+Se utilizaron dos sesiones simultaneas para actualizar la misma fila. Se observo el comportamiento de espera provocado por el bloqueo de una transaccion. Se consulto pg_stat_activity para identificar los procesos y sus estados.
+
+2. DETECCION DE DEADLOCK
+Se realizaron actualizaciones sobre dos filas en orden inverso desde dos sesiones diferentes. PostgreSQL detecto un deadlock y cancelo una de las transacciones para liberar los recursos.
+
+3. ACTUALIZACION ATOMICA EN MONGODB
+Se utilizo el operador $inc sobre el documento con _id: 1 de la coleccion Ventas. El importe cambio de 911.90 a 912.90. MongoDB confirmo la modificacion con matchedCount: 1 y modifiedCount: 1.
+
+4. CONCLUSION
+Las pruebas demostraron la importancia del control de concurrencia. PostgreSQL administra los conflictos mediante bloqueos y deteccion de deadlocks, mientras que MongoDB permite realizar incrementos atomicos sobre documentos mediante $inc.
