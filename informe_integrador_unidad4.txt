@@ -1,4 +1,15 @@
-﻿PROYECTO INTEGRADOR – UNIDAD IV
+﻿UNIVERSIDAD AUTÓNOMA DE SINALOA
+FACULTAD DE INFORMÁTICA CULIACÁN
+
+UNIDAD IV: DESEMPEÑO, OPTIMIZACIÓN Y MONITOREO DE BASES DE DATOS
+PROYECTO INTEGRADOR: POSTGRESQL Y MONGODB
+
+INTEGRANTES:
+- Félix Fierro Miguel Ángel
+- Metzger Cazares Karol Teresa
+
+GRUPO: 4-3
+PROYECTO INTEGRADOR – UNIDAD IV
 DESEMPEÑO, OPTIMIZACIÓN Y MONITOREO DE BASES DE DATOS
 PostgreSQL y MongoDB
 
@@ -81,3 +92,5 @@ Los scripts se encuentran en la carpeta scripts.
 Los respaldos se conservan localmente en backups y no se incluyen en el repositorio Git.
 
 FIN DEL INFORME
+
+
